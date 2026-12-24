@@ -251,6 +251,18 @@
             bindings = <&kp>, <&kp>;
         };
 
+        // /（iPad レイヤーだけ）：短く押すと /、0.3秒以上押し続けたら 🌐 Globe（Z の長押し Shift と同じ作り）
+        // 文字を打った直後（0.15秒以内）は必ず /
+        slash_globe: slash_globe {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <300>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <150>;
+            bindings = <&kp>, <&kp>;
+        };
+
         // 左親指：短く押すとワンショット Shift、長押しで数字・記号レイヤー
         // 文字を打った直後（0.15秒以内）は必ず Shift。長押しして何も押さずに離したら何もしない
         // （スクロールや音量のあとに Shift が残らないように）
@@ -300,15 +312,15 @@
         };
 
         //1 iPad（iPad に接続している時だけ乗る。Mac と違う所だけ）
-        //  ⌥（下段の左から2つ目）→ 🌐 Globe。iPad では ⌥ をほぼ使わず、Marionette 越しの ⌥ は Tab 長押しで出せるため
+        //  /：短く押すと /、長押しで 🌐 Globe（Z の長押し Shift と同じ作り）。⌥・⌘ は Mac と同じまま残す
         //  英数・かなの同時押しは上の EisuIpad / KanaIpad が受け持つ
 
         IPAD {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans
-&trans  &kp GLOBE  &trans  &trans  &trans  &trans    &trans  &trans          &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &slash_globe GLOBE SLASH
+&trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans          &trans  &trans  &trans
             >;
         };
 
