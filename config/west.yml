@@ -8,8 +8,6 @@ manifest:
       url-base: https://github.com/kay-yokoyama
     - name: caksoylar
       url-base: https://github.com/caksoylar
-    - name: cormoran
-      url-base: https://github.com/cormoran
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -21,9 +19,6 @@ manifest:
     - name: zmk-rgbled-widget
       remote: caksoylar
       revision: v0.3-branch
-    # 接続先（Mac / iPad）ごとに基本レイヤーを覚えさせる部品。中身を読んだ版に固定（タグ zmk-v0.3.0.0）
-    - name: zmk-feature-default-layer
-      remote: cormoran
-      revision: 5e3bf04e519160ac2fb583095b2ec92e9f9f4b1d
+    # 接続先（Mac / iPad）ごとに基本レイヤーを覚えさせる部品は、直して modules/ に取り込んだ（zephyr/module.yml で読む）
   self:
     path: config

@@ -1,0 +1,8 @@
+# このリポジトリ自体を Zephyr のモジュールとして読ませる（ZMK のビルドは zephyr/module.yml があると自動で読む）。
+# 中身は modules/zmk-feature-default-layer（接続先ごとに基本レイヤーを覚える部品を、直して取り込んだ物）。
+name: zmk-config-linea40
+build:
+  cmake: modules/zmk-feature-default-layer
+  kconfig: modules/zmk-feature-default-layer/Kconfig
+  settings:
+    dts_root: modules/zmk-feature-default-layer
