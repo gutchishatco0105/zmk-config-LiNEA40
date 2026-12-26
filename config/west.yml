@@ -19,5 +19,6 @@ manifest:
     - name: zmk-rgbled-widget
       remote: caksoylar
       revision: v0.3-branch
+    # 接続先（Mac / iPad）ごとに基本レイヤーを覚えさせる部品は、直して modules/ に取り込んだ（zephyr/module.yml で読む）
   self:
     path: config

@@ -58,8 +58,10 @@
         spi-max-frequency = <2000000>;
         irq-gpios = <&xiao_d 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>; //MOT-D6
         automouse-layer = <0>; // 自動マウスレイヤーはキーマップ側（zip_temp_layer）で行う
-        snipe-layers = <3>;
-        scroll-layers = <2>;
+        // レイヤーは番号で書く（キーマップの並び：0 Mac、1 iPad、2 マウス、3 数字・記号、4 移動、5 OPT、6 無線）
+        // キーマップにレイヤーを足したり並べ替えたりしたら、ここも合わせて直すこと
+        snipe-layers = <4>;  // 移動（CURSOR）
+        scroll-layers = <3>; // 数字・記号（MARK）
         //scroll-layers = <4 5 6>;
     };
 };
