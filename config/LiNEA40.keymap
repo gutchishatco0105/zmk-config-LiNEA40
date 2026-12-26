@@ -154,17 +154,36 @@
     };
 
     macros {
-        // iPad 用の英数・かな（LANG2 / LANG1 のあとに ⌃⌥⌘E / ⌃⌥⌘J）
+        // iPad 用の英数・かな：先に Mac へ ⌃⌥⌘E / ⌃⌥⌘J（Raycast が英数・かなキーを押す）、そのあと iPad 自身へ LANG2 / LANG1
+        // ・⌃⌥⌘ は1つずつ先に押してから E / J を押す（同じ瞬間に送ると、iPad が修飾キーを付けずに渡すことがあるため）
+        // ・LANG は最後。先に送ると iPad の入力切り替えが割り込んで、すぐ後の ⌃⌥⌘E / J が Mac に届かないことがあるため
+        // ・キーを押している長さと間を、手で押した時に近い長さに延ばす
         eisu_ipad: eisu_ipad {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LANG2>, <&kp LC(LA(LG(E)))>;
+            wait-ms = <30>;
+            tap-ms = <50>;
+            bindings
+                = <&macro_press &kp LCTRL &kp LALT &kp LGUI>
+                , <&macro_tap &kp E>
+                , <&macro_release &kp LGUI &kp LALT &kp LCTRL>
+                , <&macro_wait_time 100>
+                , <&macro_tap &kp LANG2>
+                ;
         };
 
         kana_ipad: kana_ipad {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LANG1>, <&kp LC(LA(LG(J)))>;
+            wait-ms = <30>;
+            tap-ms = <50>;
+            bindings
+                = <&macro_press &kp LCTRL &kp LALT &kp LGUI>
+                , <&macro_tap &kp J>
+                , <&macro_release &kp LGUI &kp LALT &kp LCTRL>
+                , <&macro_wait_time 100>
+                , <&macro_tap &kp LANG1>
+                ;
         };
 
         // 本物の ⌥ を押しながら、左手だけ数字にする
